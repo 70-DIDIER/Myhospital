@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<!-- saved from url=(0080)https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale -->
+<html lang="fr" data-theme="light" class="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="csrf-token" content="K4nA5dioVJWiNAu0mLOUXDXnQXcn8WlgwlaxqVlf">
+    
+    <title>  | Laravel</title>
+    <meta name="description" content=" ">
+    <meta name="keywords" content=" ">
+
+    <link rel="preload" as="style" href="./_ Laravel_files/app-9kpbg0B7.css"><link rel="modulepreload" href="./_ Laravel_files/app-DKcFAcbF.js.téléchargement"><link rel="stylesheet" href="./_ Laravel_files/app-9kpbg0B7.css" data-navigate-track="reload"><script type="module" src="./_ Laravel_files/app-DKcFAcbF.js.téléchargement" data-navigate-track="reload"></script>
+    <link rel="stylesheet" href="./_ Laravel_files/prism.css">
+
+    
+    <!-- Livewire Styles --><style>[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}</style>
+<style>/* Make clicks pass-through */
+
+    #nprogress {
+      pointer-events: none;
+    }
+
+    #nprogress .bar {
+      background: var(--livewire-progress-bar-color, #29d);
+
+      position: fixed;
+      z-index: 1031;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+    }
+
+    /* Fancy blur effect */
+    #nprogress .peg {
+      display: block;
+      position: absolute;
+      right: 0px;
+      width: 100px;
+      height: 100%;
+      box-shadow: 0 0 10px var(--livewire-progress-bar-color, #29d), 0 0 5px var(--livewire-progress-bar-color, #29d);
+      opacity: 1.0;
+
+      -webkit-transform: rotate(3deg) translate(0px, -4px);
+          -ms-transform: rotate(3deg) translate(0px, -4px);
+              transform: rotate(3deg) translate(0px, -4px);
+    }
+
+    /* Remove these to get rid of the spinner */
+    #nprogress .spinner {
+      display: block;
+      position: fixed;
+      z-index: 1031;
+      top: 15px;
+      right: 15px;
+    }
+
+    #nprogress .spinner-icon {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+
+      border: solid 2px transparent;
+      border-top-color: var(--livewire-progress-bar-color, #29d);
+      border-left-color: var(--livewire-progress-bar-color, #29d);
+      border-radius: 50%;
+
+      -webkit-animation: nprogress-spinner 400ms linear infinite;
+              animation: nprogress-spinner 400ms linear infinite;
+    }
+
+    .nprogress-custom-parent {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .nprogress-custom-parent #nprogress .spinner,
+    .nprogress-custom-parent #nprogress .bar {
+      position: absolute;
+    }
+
+    @-webkit-keyframes nprogress-spinner {
+      0%   { -webkit-transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); }
+    }
+    @keyframes nprogress-spinner {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    </style><style>@font-face {
+              font-family: 'Open Sans Regular';
+              font-style: normal;
+              font-weight: 400;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/open-sans-v18-latin-regular.woff');
+          }</style><style>@font-face {
+              font-family: 'Open Sans Bold';
+              font-style: normal;
+              font-weight: 800;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/OpenSans-Bold.woff');
+          }</style><style>@font-face {
+              font-family: 'Open Sans ExtraBold';
+              font-style: normal;
+              font-weight: 800;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/open-sans-v18-latin-800.woff');
+          }</style></head>
+
+<body class="min-h-screen font-sans antialiased bg-base-200/50 dark:bg-base-200" cz-shortcut-listen="true">
+    
+    <div class="min-h-[35vw] hero" style="background-image: url(https://laravel.sillo.org/storage/hero.jpg);">
+        <div class="bg-opacity-60 hero-overlay"></div>
+        <a href="https://laravel.sillo.org/">
+            <div class="text-center hero-content text-neutral-content">
+                <div>
+                    <h1 class="mb-5 text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+                        Laravel
+                    </h1>
+                    <p class="mb-5 text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl">
+                        Un framework qui rend heureux
+                    </p>
+                </div>                
+            </div>
+        </a>
+    </div>
+
+    
+    <div wire:snapshot="{&quot;data&quot;:{&quot;menus&quot;:[null,{&quot;keys&quot;:[1,2,5],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Menu&quot;,&quot;s&quot;:&quot;elcln&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;pPxiY9L0P2tvF78qgoRg&quot;,&quot;name&quot;:&quot;navigation.navbar&quot;,&quot;path&quot;:&quot;posts\/cours-laravel-10-les-bases-presentation-generale&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:{&quot;lw-1385348496-0&quot;:[&quot;div&quot;,&quot;0cKOo4ut84dSWk7wwATD&quot;]},&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;bedc5921ce472f30eaecd3fec65de195f7a23308ae9f96884dfec8116cf81fe3&quot;}" wire:effects="[]" wire:id="pPxiY9L0P2tvF78qgoRg" class="bg-base-100 border-base-300 border-b sticky top-0 z-10">
+        <div class="flex items-center px-6 py-5">
+            <div class="flex-1 flex items-center">
+                <label for="main-drawer" class="mr-3 lg:hidden">
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg class="inline w-5 h-5 cursor-pointer" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        </label>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden lg:block">
+            <!--[if BLOCK]><![endif]-->                <!-- Bouton de connexion pour les utilisateurs non connectés -->
+                <!--[if BLOCK]><![endif]-->        <a href="https://laravel.sillo.org/login" wire:key="mary25640c48909e218f2f0c435c4ad19c0a" type="button" class="btn normal-case btn-ghost" wire:navigate="">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <span class="">
+                Connexion
+            </span>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </a>
+    <!--[if ENDBLOCK]><![endif]-->            <!--[if ENDBLOCK]><![endif]-->
+
+            <!-- Menus dynamiques -->
+            <!--[if BLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                    <details x-data="{open: false}" @click.outside="open = false" :open="open" class="dropdown">
+        <!-- CUSTOM TRIGGER -->
+        <!--[if BLOCK]><![endif]-->            <summary x-ref="button" @click.prevent="open = !open" class="list-none">
+                <!--[if BLOCK]><![endif]-->        <button wire:key="maryfa29bbeae5114d454e6f990dc2ea61b0" type="button" class="btn normal-case btn-ghost">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <span class="">
+                Laravel
+            </span>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </button>
+    <!--[if ENDBLOCK]><![endif]-->
+            </summary>
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <ul class="p-2 shadow menu z-[1] border border-base-200 bg-base-100 dark:bg-base-200 rounded-box w-auto min-w-max" @click="open = false" x-anchor.bottom-start="$refs.button" style="left: 0px; top: 48px; position: absolute;">
+            <div wire:key="dropdown-slot-mary8aa6cf1d951b256ff450b92a85ac24c7">
+                <!--[if BLOCK]><![endif]-->                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-11" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 11
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-10" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 10
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-9" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 9
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-8" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 8
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-7" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 7
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-6-2" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 6
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-5" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 5
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/laravel-4" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 4
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/les-cms" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Les CMS et outils
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                        <!--[if ENDBLOCK]><![endif]-->
+            </div>
+        </ul>
+    </details>                <!--[if ENDBLOCK]><![endif]-->
+                            <!--[if BLOCK]><![endif]-->                    <details x-data="{open: false}" @click.outside="open = false" :open="open" class="dropdown">
+        <!-- CUSTOM TRIGGER -->
+        <!--[if BLOCK]><![endif]-->            <summary x-ref="button" @click.prevent="open = !open" class="list-none">
+                <!--[if BLOCK]><![endif]-->        <button wire:key="mary1d955364a5c49e10d1d85b2f7642aae8" type="button" class="btn normal-case btn-ghost">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <span class="">
+                Front-end
+            </span>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </button>
+    <!--[if ENDBLOCK]><![endif]-->
+            </summary>
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <ul class="p-2 shadow menu z-[1] border border-base-200 bg-base-100 dark:bg-base-200 rounded-box w-auto min-w-max" @click="open = false" x-anchor.bottom-start="$refs.button" style="left: 0px; top: 48px; position: absolute;">
+            <div wire:key="dropdown-slot-mary8aa6cf1d951b256ff450b92a85ac24c7">
+                <!--[if BLOCK]><![endif]-->                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/bootstrap-4" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Bootstrap 4
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/vue-js" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Vue.js
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/pages/es6" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    ES6
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                                    <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" style="min-width: max-content;" href="https://laravel.sillo.org/category/css3" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    CSS3
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                        <!--[if ENDBLOCK]><![endif]-->
+            </div>
+        </ul>
+    </details>                <!--[if ENDBLOCK]><![endif]-->
+                            <!--[if BLOCK]><![endif]-->                    <!--[if BLOCK]><![endif]-->        <a href="https://volutes.sillo.org/" wire:key="maryb9a39e5950846a04166eea2479705a29" type="button" class="btn normal-case btn-ghost" target="_blank">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <span class="">
+                Volutes
+            </span>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </a>
+    <!--[if ENDBLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->
+            <!--[if ENDBLOCK]><![endif]-->
+        </span>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <div>
+        <label for="mary8d754e063ef5eec13ed773c47593d820" x-data="{
+                theme: $persist(window.matchMedia(&#39;(prefers-color-scheme: dark)&#39;).matches ? &#39;dark&#39; : &#39;light&#39;).as(&#39;mary-theme&#39;),
+                init() {
+                    if (this.theme == &#39;dark&#39;) {
+                        this.$refs.sun.classList.add(&#39;swap-off&#39;);
+                        this.$refs.sun.classList.remove(&#39;swap-on&#39;);
+                        this.$refs.moon.classList.add(&#39;swap-on&#39;);
+                        this.$refs.moon.classList.remove(&#39;swap-off&#39;);
+                    }
+                    this.setToggle()
+                },
+                setToggle() {
+                    document.documentElement.setAttribute(&#39;data-theme&#39;, this.theme)
+                    document.documentElement.setAttribute(&#39;class&#39;, this.theme)
+                    this.$dispatch(&#39;theme-changed&#39;, this.theme)
+                },
+                toggle() {
+                    this.theme = this.theme == &#39;light&#39; ? &#39;dark&#39; : &#39;light&#39;
+                    this.setToggle()
+                }
+            }" @mary-toggle-theme.window="toggle()" class="swap swap-rotate w-4 h-8" title="Basculer le thème">
+            <input id="mary8d754e063ef5eec13ed773c47593d820" type="checkbox" class="theme-controller opacity-0" @click="toggle()" :value="theme" value="light">
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg x-ref="sun" class="inline w-5 h-5 swap-on" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg x-ref="moon" class="inline w-5 h-5 swap-off" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        </label>
+    </div>
+    <script>
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("mary-theme")?.replaceAll("\"", ""))
+        document.documentElement.setAttribute("class", localStorage.getItem("mary-theme")?.replaceAll("\"", ""))
+    </script>        <div wire:snapshot="{&quot;data&quot;:{&quot;search&quot;:&quot;&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;0cKOo4ut84dSWk7wwATD&quot;,&quot;name&quot;:&quot;search&quot;,&quot;path&quot;:&quot;posts\/cours-laravel-10-les-bases-presentation-generale&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;436c6d2c443d6e8470c3204e8004c472bc1119008de495edbd45724d676d4465&quot;}" wire:effects="[]" wire:id="0cKOo4ut84dSWk7wwATD">
+    <!-- Formulaire de recherche -->
+    <form wire:submit.prevent="save">
+        <div>
+    
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <div class="flex-1 relative">
+        
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        
+        <input id="marybd2e9f1dc0eb3a7705a84333358ba5e3search" placeholder="Rechercher... " class="input input-primary w-full peer ps-10" type="text" wire:model="search">
+
+        
+        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg class="inline w-5 h-5 absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 pointer-events-none" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->
+
+        
+        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg x-on:click="$wire.set(&#39;search&#39;, &#39;&#39;, false)" class="inline w-5 h-5 absolute top-1/2 end-3 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->
+
+        
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </div>
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+</div>    </form>
+</div>
+            </div>
+        </div>
+    </div>
+    
+    <main class="w-full mx-auto">
+    <div class="drawer lg:drawer-open">
+        <input id="main-drawer" type="checkbox" class="drawer-toggle">
+        <div class="drawer-content w-full mx-auto p-5 lg:px-10 lg:py-5">
+            <!-- MAIN CONTENT -->
+            <div wire:snapshot="{&quot;data&quot;:{&quot;post&quot;:[null,{&quot;class&quot;:&quot;App\\Models\\Post&quot;,&quot;key&quot;:11317,&quot;s&quot;:&quot;mdl&quot;}],&quot;next&quot;:null,&quot;previous&quot;:null,&quot;comments&quot;:[[],{&quot;class&quot;:&quot;Illuminate\\Support\\Collection&quot;,&quot;s&quot;:&quot;clctn&quot;}],&quot;listComments&quot;:false,&quot;commentsCount&quot;:2},&quot;memo&quot;:{&quot;id&quot;:&quot;zor7CNWcjr2RE7TMkyaf&quot;,&quot;name&quot;:&quot;posts.show&quot;,&quot;path&quot;:&quot;posts\/cours-laravel-10-les-bases-presentation-generale&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;9124df9896a770078e8b69b97f8dbd949c42268c52bcb770096f0a9bc740e683&quot;}" wire:effects="[]" wire:id="zor7CNWcjr2RE7TMkyaf">
+
+            
+    <!-- Actions disponibles pour les utilisateurs authentifiés -->
+    <div id="top" class="flex justify-end gap-4">
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!-- Bouton pour afficher la catégorie du post -->
+        <div x-data="{
+                open: false,
+                timer: null,
+                show() {
+                    this.open = true
+                    clearTimeout(this.timer)
+                },
+                hide(){
+                    this.timer = setTimeout(() =&gt; this.open = false, 300)
+                }
+            }">
+      <!-- TRIGGER -->
+      <div x-ref="myTrigger" @mouseover="show()" @mouseout="hide()" class="w-fit cursor-pointer">
+        <!--[if BLOCK]><![endif]-->        <button wire:key="maryb9eba1188618c566bcfabcf2021a1fbd" type="button" class="btn normal-case btn-sm">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <a href="https://laravel.sillo.org/category/laravel10">Laravel 10</a>
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </button>
+    <!--[if ENDBLOCK]><![endif]-->
+      </div>
+
+      <!-- CONTENT -->
+      <div x-show="open" x-anchor.bottom.offset.10="$refs.myTrigger" @mouseover="show()" @mouseout="hide()" class="z-[1] shadow-xl border w-fit p-3 rounded-md bg-base-100 pop-small" style="display: none; left: 1143.67px; top: 598.667px; position: absolute;">
+        Voir cette catégorie
+      </div>
+    </div>        <!-- Bouton pour défiler en bas du post -->
+        <div x-data="{
+                open: false,
+                timer: null,
+                show() {
+                    this.open = true
+                    clearTimeout(this.timer)
+                },
+                hide(){
+                    this.timer = setTimeout(() =&gt; this.open = false, 300)
+                }
+            }">
+      <!-- TRIGGER -->
+      <div x-ref="myTrigger" @mouseover="show()" @mouseout="hide()" class="w-fit cursor-pointer">
+        <a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#bottom"><!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg class="inline w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M8 2a.75.75 0 0 1 .75.75v8.69l1.22-1.22a.75.75 0 1 1 1.06 1.06l-2.5 2.5a.75.75 0 0 1-1.06 0l-2.5-2.5a.75.75 0 1 1 1.06-1.06l1.22 1.22V2.75A.75.75 0 0 1 8 2Z" clip-rule="evenodd"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></a>
+      </div>
+
+      <!-- CONTENT -->
+      <div x-show="open" x-anchor.bottom.offset.10="$refs.myTrigger" @mouseover="show()" @mouseout="hide()" class="z-[1] shadow-xl border w-fit p-3 rounded-md bg-base-100 pop-small" style="display: none; left: 1213.33px; top: 591.333px; position: absolute;">
+        Vers le bas
+      </div>
+    </div>
+        <!-- Bouton pour afficher la série du post (s'il existe) -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </div>
+
+    <!-- Titre et date du post -->
+    <div id="cours-laravel-10-les-bases-presentation-generale" class="mb-10">
+    <div class="flex flex-wrap gap-5 justify-between items-center">
+        <div>
+            <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold ">
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                Cours Laravel 10 – les bases – présentation générale
+
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            </div>
+
+            <!--[if BLOCK]><![endif]-->                <div class="text-gray-500 text-sm mt-1 ">
+                    Mercredi 1 février 2023 18:23 
+                </div>
+            <!--[if ENDBLOCK]><![endif]-->
+        </div>
+
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        
+        <div class="flex items-center gap-3 ">
+            
+        </div>
+    </div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+</div>
+    <!-- Contenu du post -->
+    <div class="relative items-center w-full py-5 mx-auto prose md:px-12 max-w-7xl">
+        <!--[if BLOCK]><![endif]-->            <div class="flex flex-col items-center mb-4">
+                <img src="./_ Laravel_files/Capture-10.png">
+            </div>
+            <br>
+        <!--[if ENDBLOCK]><![endif]-->
+        <div class="text-justify">
+            <p style="text-align: justify;">Dans ce premier chapitre je vais évoquer PHP, son historique rapide et sa situation actuelle. Je vais aussi expliquer l'intérêt d'utiliser un framework pour ce langage et surtout pourquoi j'ai choisi Laravel. J'évoquerai enfin le patron MVC et la Programmation Orientée Objet.</p>
+
+<h2>Un framework ?</h2>
+<h3>Approche personnelle</h3>
+<p style="text-align: justify;">PHP est un langage populaire et accessible. Il est facile à installer et présent chez tous les hébergeurs. C'est un langage riche et plutôt facile à aborder, surtout pour quelqu'un qui a déjà des bases en programmation. On peut réaliser rapidement une application web fonctionnelle grâce à lui. Mais le revers de cette simplicité est que bien souvent le code créé est confus, complexe, sans aucune cohérence. Il faut reconnaître que PHP n'encourage pas à organiser son code et rien n'oblige à le faire.</p>
+<p style="text-align: justify;">Lorsqu'on crée des applications PHP on finit par avoir des routines personnelles toutes prêtes pour les fonctionnalités récurrentes, par exemple pour gérer des pages de façon dynamique. Une fois qu'on a créé une fonction ou une classe pour réaliser une tâche il est naturel d'aller la chercher lorsque la même situation se présente. Puisque c'est une bibliothèque personnelle et qu'on est seul maître à bord il faut évidemment la mettre à jour lorsque c'est nécessaire, et c'est parfois fastidieux.</p>
+<p style="text-align: justify;">En général on a aussi une hiérarchie de dossiers à laquelle on est habitué et on la reproduit quand on commence le développement d'une nouvelle application. On se rend compte des fois que cette habitude a des effets pervers parce que la hiérarchie qu'on met ainsi en place de façon systématique n'est pas forcément la plus adaptée.</p>
+<p style="text-align: justify;">En résumé l'approche personnelle est plutôt du bricolage à la hauteur de ses compétences et de sa disponibilité.</p>
+
+<h3>(Re)découvrir PHP</h3>
+<p style="text-align: justify;">Lorsque j'ai découvert PHP à la fin du dernier millénaire (ça fait plus impressionnant dit comme ça ) il en était à la version 3. C'était essentiellement un langage de script en général mélangé au HTML qui permettait de faire du templating, des accès aux données et du traitement. La version 4 en 2000 a apporté plus de stabilité et une ébauche de l'approche objet. Mais il a fallu attendre la version 5 en 2004 pour disposer d'un langage de programmation à la hauteur du standard existant pour les autres langages. Ensuite la version 7, puis la 8, n'ont fait que renforcer le sérieux de ce langage.</p>
+<p style="text-align: justify;">Cette évolution incite à perdre les mauvaises habitudes si on en avait. Un site comme <a href="http://www.phptherightway.com/" target="_blank" rel="noopener noreferrer">http://www.phptherightway.com</a> offre des pistes pour mettre en place de bonnes pratiques. Donc si vous êtes un bidouilleur de code PHP je vous conseille cette saine lecture qui devrait vous offrir un nouvel éclairage sur ce langage et surtout vous permettre de vous lancer de façon correcte dans le code de Laravel.</p>
+
+<h3>Un framework</h3>
+<p style="text-align: justify;">D'après Wikipedia un framework informatique est un "ensemble cohérent de composants logiciels structurels, qui sert à créer les fondations ainsi que les grandes lignes de tout ou d’une partie d'un logiciel". Autrement dit une base homogène avec des briques toutes prêtes à disposition. Il existe des frameworks pour tous les langages de programmation et en particulier pour PHP. En faire la liste serait laborieux tant il en existe !</p>
+<p style="text-align: justify;">L'utilité d'un framework est d'éviter de passer du temps à développer ce qui a déjà été fait par d'autres souvent plus compétents et qui a en plus été utilisé et validé par de nombreux utilisateurs. On peut imaginer un framework comme un ensemble d'outils à disposition. Par exemple je dois faire du routage pour mon site, je prends un composant déjà tout prêt et qui a fait ses preuves et je l'utilise : gain de temps, fiabilité, mise à jour si nécessaire...</p>
+<p style="text-align: justify;">Il serait vraiment dommage de se passer d'un framework alors que le fait d'en utiliser un présente pratiquement uniquement des avantages.</p>
+
+<h2>Pourquoi Laravel ?</h2>
+<h3>Constitution de Laravel</h3>
+<p style="text-align: justify;">Laravel, créé par Taylor Otwel, initie une nouvelle façon de concevoir un framework en utilisant ce qui existe de mieux pour chaque fonctionnalité. Par exemple toute application web a besoin d'un système qui gère les requêtes HTTP. Plutôt que de réinventer quelque chose, le concepteur de Laravel a tout simplement utilisé celui de <strong>Symfony</strong> en l'étendant pour créer un système de routage efficace. En quelque sorte Otwel a fait son marché parmi toutes les bibliothèques disponibles. Nous verrons dans ce cours comment cela est réalisé. Mais Laravel ce n'est pas seulement le regroupement de bibliothèques existantes (d'ailleurs quelques mauvaises langues insistent là dessus), c'est aussi de nombreux composants originaux et surtout une orchestration de tout ça.</p>
+Vous allez trouver dans Laravel :
+<ul>
+ 	<li>un système de routage (RESTFul et ressources),</li>
+ 	<li>un créateur de requêtes SQL et un ORM,</li>
+ 	<li>un moteur de template,</li>
+ 	<li>un système d'authentification pour les connexions,</li>
+ 	<li>un système de validation,</li>
+ 	<li>un système de pagination,</li>
+ 	<li>un système de migration pour les bases de données,</li>
+ 	<li>un système d'envoi d'emails,</li>
+ 	<li>un système de cache,</li>
+ 	<li>un système de gestion des événements,</li>
+ 	<li>un système d'autorisations,</li>
+ 	<li>une gestion des sessions,</li>
+ 	<li>un système de localisation,</li>
+ 	<li>un système de notifications...</li>
+</ul>
+<p style="text-align: justify;">Et d'autres choses encore que nous allons découvrir ensemble. Il est probable que certains éléments de cette liste ne vous évoquent pas grand-chose, mais ce n'est pas important pour le moment, tout cela deviendra plus clair au fil des chapitres.</p>
+
+<h3>Le meilleur de PHP</h3>
+<p style="text-align: justify;">Plonger dans le code de Laravel, c'est recevoir un cours de programmation tant le style est clair et élégant et le code bien organisé. Pour aborder de façon efficace ce framework, il serait souhaitable que vous soyez familiarisé avec quelques notions :</p>
+
+<ul>
+ 	<li><strong>les espaces de noms</strong> : c'est une façon de bien ranger le code pour éviter des conflits de nommage. Laravel utilise cette possibilité de façon intensive. Tous les composants sont rangés dans des espaces de noms distincts, de même que l'application créée.</li>
+ 	<li><strong>les fonctions anonymes</strong> : ce sont des fonctions sans nom (souvent appelées closures) qui permettent d'améliorer le code. Les utilisateurs de Javascript y sont habitués. Les utilisateurs de PHP un peu moins parce qu'elle y sont plus récentes. Laravel les utilise aussi de façon systématique.</li>
+ 	<li><strong>les méthodes magiques</strong> : ce sont des méthodes qui n'ont pas été explicitement décrites dans une classe mais qui peuvent être appelées et résolues.</li>
+ 	<li><strong>les interfaces</strong> : une interface est un contrat de constitution des classes. En programmation objet c'est le sommet de la hiérarchie. Tous les composants de Laravel sont fondés sur des interfaces.</li>
+ 	<li><strong>les traits</strong> : c'est une façon d'ajouter des propriétés et méthodes à une classe sans passer par l'héritage, ce qui permet de passer outre certaines limitations de l'héritage simple proposé par défaut par PHP.</li>
+</ul>
+<aside><em>Un framework n'est pas fait pour remplacer la connaissance d'un langage mais pour assister celui (ou celle) qui connaît déjà bien ce langage. Si vous avez des lacunes il vaut mieux les combler pour profiter pleinement de Laravel.</em></aside>
+<h2>La documentation</h2>
+<p style="text-align: justify;">Quand on s'intéresse à un framework il ne suffit pas qu'il soit riche et performant, il faut aussi que la documentation soit à la hauteur. C'est le cas pour Laravel. Vous trouverez la documentation <a href="https://laravel.com/">sur le site officiel</a>. Mais il existe de plus en plus de sources d'informations dont voici les principales :</p>
+
+<ul>
+ 	<li><a href="https://laravel.fr/" target="_blank" rel="noopener noreferrer">https://laravel.fr</a> : site d'entraide francophone avec un forum actif.</li>
+ 	<li><a href="http://laravel.io/" target="_blank" rel="noopener noreferrer">http://laravel.io</a> : le forum officiel.</li>
+ 	<li><a href="http://www.laravel-tricks.com/" target="_blank" rel="noopener noreferrer">http://www.laravel-tricks.com</a> : un site d'astuces.</li>
+ 	<li><a href="http://packalyst.com/" target="_blank" rel="noopener noreferrer">http://packalyst.com</a> : le rassemblement de tous les packages pour ajouter des fonctionnalités à Laravel.</li>
+ 	<li><a href="https://laracasts.com/" target="_blank" rel="noopener noreferrer">https://laracasts.com</a> : de nombreux tutoriels vidéo en anglais dont un certain nombre en accès gratuit, ainsi qu'un excellent forum.</li>
+ 	<li><a href="https://github.com/chiraggude/awesome-laravel" target="_blank" rel="noopener noreferrer">https://github.com/chiraggude/awesome-laravel</a> : une page comportant une multitude de liens intéressants.</li>
+</ul>
+Il existe aussi de bon livres mais pratiquement tous en anglais.
+<h2>MVC ? POO ?</h2>
+<h3>MVC</h3>
+<p style="text-align: justify;">On peut difficilement parler d'un framework sans évoquer le patron <strong>Modèle-Vue-Contrôleur</strong>. Pour certains il s'agit de la clé de voûte de toute application rigoureuse, pour d'autres c'est une contrainte qui empêche d'organiser judicieusement son code. De quoi s'agit-il ? Voici un petit schéma pour y voir clair :</p>
+<img class="size-large aligncenter" title="" src="./_ Laravel_files/mvc.png" width="577" height="420">
+<p style="text-align: justify;">C'est un modèle d'organisation du code :</p>
+
+<ul>
+ 	<li>le modèle est chargé de gérer les données,</li>
+ 	<li>la vue est chargée de la mise en forme pour l'utilisateur,</li>
+ 	<li>le contrôleur est chargé de gérer l'ensemble.</li>
+</ul>
+<p style="text-align: justify;">En général on résume en disant que le modèle gère la base de données, la vue produit les pages HTML et le contrôleur fait tout le reste. Dans Laravel :</p>
+
+<ul>
+ 	<li>le modèle correspond à une table d'une base de données. C'est une classe qui étend la classe <strong>Model </strong>qui permet une gestion simple et efficace des manipulations de données et l'établissement automatisé de relations entre tables,</li>
+ 	<li>le contrôleur se décline en deux catégories : contrôleur classique et contrôleur de ressource (je détaillerai évidemment tout ça dans le cours),</li>
+ 	<li>la vue est soit un simple fichier avec du code HTML, soit un fichier utilisant le système de template <strong>Blade </strong>de Laravel.</li>
+</ul>
+<p style="text-align: justify;">Laravel propose ce patron mais ne l'impose pas. Nous verrons d'ailleurs qu'il est parfois judicieux de s'en éloigner parce qu'il y a des tas de chose qu'on n'arrive pas à caser dans cette organisation. Par exemple si je dois envoyer des emails où vais-je placer mon code ? En général ce qui se produit est l'inflation des contrôleurs auxquels on demande des choses pour lesquelles ils ne sont pas faits.</p>
+
+<h3>POO</h3>
+<p style="text-align: justify;">Laravel est fondamentalement orienté objet. La POO est un design pattern qui s'éloigne radicalement de la programmation procédurale. Avec la POO tout le code est placé dans des classes qui découlent d'interfaces qui établissent des contrats de fonctionnement. Avec la POO on manipule des objets.</p>
+<p style="text-align: justify;">Avec la POO, la responsabilité du fonctionnement est répartie dans des classes, alors que dans l'approche procédurale tout est mélangé. Le fait de répartir la responsabilité évite la duplication du code qui est le lot presque forcé de la programmation procédurale. Laravel pousse au maximum cette répartition en utilisant l'injection de dépendance.</p>
+<p style="text-align: justify;">L'utilisation de classes bien identifiées, dont chacune a un rôle précis, pilotées par des interfaces claires, dopées par l'injection de dépendances : tout cela crée un code élégant, efficace, lisible, facile à maintenir et à tester. C'est ce que Laravel propose. Alors vous pouvez évidemment greffer là dessus votre code approximatif, mais vous pouvez aussi vous inspirer des sources du framework pour améliorer votre style de programmation.</p>
+
+<aside><em>L'injection de dépendance est destinée à éviter de rendre les classes dépendantes et de privilégier une liaison dynamique plutôt que statique. Le résultat est un code plus lisible, plus facile à maintenir et à tester. Nous verrons ce mécanisme à l’œuvre dans Laravel.</em></aside>
+<h2>Popularité</h2>
+<p style="text-align: justify;">Laravel s'est établi en quelques années au sommet de l'usage des frameworks PHP. Voici des statistiques assez récentes basées sur la popularité :</p>
+<a title="" href="./_ Laravel_files/Capture-decran-2023-02-01-182136.jpg"><img class="size-full wp-image-11318 aligncenter" src="./_ Laravel_files/Capture-decran-2023-02-01-182136.jpg" alt="" width="730" height="710"></a>
+<h2>En résumé</h2>
+<ul>
+ 	<li>Un framework fait gagner du temps et donne l'assurance de disposer de composants bien codés et fiables</li>
+ 	<li>Laravel est un framework novateur, complet, qui utilise les possibilités les plus récentes de PHP et qui est impeccablement codé et organisé</li>
+ 	<li>La documentation de Laravel est complète, précise et de nombreux tutoriels et exemples sont disponibles sur la toile</li>
+ 	<li>Laravel adopte le patron MVC mais ne l'impose pas, il est totalement orienté objet</li>
+</ul>
+        </div>
+    </div>
+    <br>
+    <hr>
+
+    <!-- Informations sur l'auteur et le nombre de commentaires -->
+    <div class="flex justify-between">
+        <p>Par  bestmomo</p>
+        <em>
+            <!--[if BLOCK]><![endif]-->                Nombre de commentaires :  2
+            <!--[if ENDBLOCK]><![endif]-->
+        </em>
+    </div>
+
+    <!-- Navigation entre les posts de la série -->
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!-- Section des commentaires -->
+    <div id="bottom" class="relative items-center w-full py-5 mx-auto md:px-12 max-w-7xl">
+        <!--[if BLOCK]><![endif]-->            <!-- Afficher le bouton pour afficher les commentaires -->
+            <!--[if BLOCK]><![endif]-->                <div class="flex justify-center">
+                    <!--[if BLOCK]><![endif]-->        <button wire:key="mary25576ca8aa1c5a20fc17e3dd8842567d" type="button" wire:click="showComments" class="btn normal-case btn-outline" wire:target="showComments" wire:loading.attr="disabled">
+
+        <!-- SPINNER LEFT -->
+        <!--[if BLOCK]><![endif]-->            <span wire:loading="" wire:target="showComments" class="loading loading-spinner w-5 h-5"></span>
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- LABEL / SLOT -->
+        <!--[if BLOCK]><![endif]-->            <span class="">
+                Voir les commentaires
+            </span>
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+
+        <!-- ICON RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!-- SPINNER RIGHT -->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+    <!--[if BLOCK]><![endif]-->        </button>
+    <!--[if ENDBLOCK]><![endif]-->                </div>
+                <!-- Afficher le formulaire pour ajouter un commentaire si aucun commentaire n'est disponible -->
+            <!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+    </div>
+
+    <!-- Bouton pour défiler en haut du post -->
+    <div id="bottom" class="relative flex justify-end w-full py-5 mx-auto md:px-12 max-w-7xl">
+        <div x-data="{
+                open: false,
+                timer: null,
+                show() {
+                    this.open = true
+                    clearTimeout(this.timer)
+                },
+                hide(){
+                    this.timer = setTimeout(() =&gt; this.open = false, 300)
+                }
+            }">
+      <!-- TRIGGER -->
+      <div x-ref="myTrigger" @mouseover="show()" @mouseout="hide()" class="w-fit cursor-pointer">
+        <a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top"><!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg class="inline w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M8 14a.75.75 0 0 0 .75-.75V4.56l1.22 1.22a.75.75 0 1 0 1.06-1.06l-2.5-2.5a.75.75 0 0 0-1.06 0l-2.5 2.5a.75.75 0 0 0 1.06 1.06l1.22-1.22v8.69c0 .414.336.75.75.75Z" clip-rule="evenodd"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+      </a></div><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+
+      <!-- CONTENT -->
+      <div x-show="open" x-anchor.bottom.offset.10="$refs.myTrigger" @mouseover="show()" @mouseout="hide()" class="z-[1] shadow-xl border w-fit p-3 rounded-md bg-base-100 pop-small" style="display: none; left: 1165.33px; top: 7237.33px; position: absolute;">
+        Vers le haut
+      </div>
+    </a></div><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">    </a></div><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+
+    <!-- Section des quizzes -->
+    <div class="relative items-center w-full px-5 py-5 mx-auto md:px-12 max-w-7xl">
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    </div>
+
+</a></div><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+        </a></div><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+
+        <!-- SIDEBAR -->
+                    </a><div x-data="{
+                    collapsed: false,
+                    collapseText: &#39;Collapse&#39;,
+                    toggle() {
+                        this.collapsed = !this.collapsed;
+                        fetch(&#39;/mary/toogle-sidebar?collapsed=&#39; + this.collapsed);
+                        this.$dispatch(&#39;sidebar-toggled&#39;, this.collapsed);
+                    }
+                }" @menu-sub-clicked="if(collapsed) { toggle() }" class="drawer-side z-20 lg:z-auto"><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+                <label for="main-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+
+                <!-- SIDEBAR CONTENT -->
+                </a><div :class="collapsed
+                        ? &#39;!w-[70px] [&amp;&gt;*_summary::after]:!hidden [&amp;_.mary-hideable]:!hidden [&amp;_.display-when-collapsed]:!block [&amp;_.hidden-when-collapsed]:!hidden&#39;
+                        : &#39;!w-[270px] [&amp;&gt;*_summary::after]:!block [&amp;_.mary-hideable]:!block [&amp;_.hidden-when-collapsed]:!block [&amp;_.display-when-collapsed]:!hidden&#39;" class="flex flex-col !transition-all !duration-100 ease-out overflow-x-hidden overflow-y-auto h-screen w-[270px] [&amp;&gt;*_summary::after]:block [&amp;_.mary-hideable]:block [&amp;_.hidden-when-collapsed]:block [&amp;_.display-when-collapsed]:hidden bg-base-100 lg:bg-inherit lg:hidden !w-[270px] [&amp;&gt;*_summary::after]:!block [&amp;_.mary-hideable]:!block [&amp;_.hidden-when-collapsed]:!block [&amp;_.display-when-collapsed]:!hidden" drawer="main-drawer" collapsible="collapsible"><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+                    </a><div class="flex-1"><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+                        </a><div wire:snapshot="{&quot;data&quot;:{&quot;menus&quot;:[null,{&quot;keys&quot;:[1,2,5],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Menu&quot;,&quot;s&quot;:&quot;elcln&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;HrQ9stToE3fXGHcR7nig&quot;,&quot;name&quot;:&quot;navigation.sidebar&quot;,&quot;path&quot;:&quot;posts\/cours-laravel-10-les-bases-presentation-generale&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;48fef375aa798ac7dfbfb1b4e87af695aad67137a79fc870c016f51c315a8aa0&quot;}" wire:effects="[]" wire:id="HrQ9stToE3fXGHcR7nig"><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+    </a><ul class="menu rounded-md"><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!--[if BLOCK]><![endif]-->            </a><li><a href="https://laravel.sillo.org/posts/cours-laravel-10-les-bases-presentation-generale#top">
+        </a><a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/login" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Connexion
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>        <!--[if ENDBLOCK]><![endif]-->
+
+        
+        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->                <li x-data="
+        {
+            show:  false ,
+            toggle(){
+                // From parent Sidebar
+                if (this.collapsed) {
+                    this.show = true
+                    $dispatch(&#39;menu-sub-clicked&#39;);
+                    return
+                }
+
+                this.show = !this.show
+            }
+        }">
+        <details :open="show" @click.stop="">
+            <summary @click.prevent="toggle()" class="hover:text-inherit text-inherit">
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <span class="mary-hideable">Laravel</span>
+            </summary>
+            <ul class="mary-hideable">
+                <!--[if BLOCK]><![endif]-->                        <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-11" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 11
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-10" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 10
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-9" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 9
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-8" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 8
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-7" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 7
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-6-2" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 6
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-5" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 5
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/laravel-4" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Laravel 4
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/les-cms" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Les CMS et outils
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                    <!--[if ENDBLOCK]><![endif]-->
+            </ul>
+        </details>
+    </li>            <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if BLOCK]><![endif]-->                <li x-data="
+        {
+            show:  false ,
+            toggle(){
+                // From parent Sidebar
+                if (this.collapsed) {
+                    this.show = true
+                    $dispatch(&#39;menu-sub-clicked&#39;);
+                    return
+                }
+
+                this.show = !this.show
+            }
+        }">
+        <details :open="show" @click.stop="">
+            <summary @click.prevent="toggle()" class="hover:text-inherit text-inherit">
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <span class="mary-hideable">Front-end</span>
+            </summary>
+            <ul class="mary-hideable">
+                <!--[if BLOCK]><![endif]-->                        <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/bootstrap-4" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Bootstrap 4
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/vue-js" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Vue.js
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/pages/es6" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    ES6
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                                            <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://laravel.sillo.org/category/css3" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    CSS3
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>                    <!--[if ENDBLOCK]><![endif]-->
+            </ul>
+        </details>
+    </li>            <!--[if ENDBLOCK]><![endif]-->
+                    <!--[if BLOCK]><![endif]-->                <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" href="https://volutes.sillo.org/" wire:navigate="">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Volutes
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>            <!--[if ENDBLOCK]><![endif]-->
+        <!--[if ENDBLOCK]><![endif]-->
+    </ul></div>
+                    </div>
+
+                     <!-- SIDEBAR COLLAPSE -->
+                                        <ul class="menu rounded-md hidden !bg-inherit lg:block">
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+        <li>
+        <a class="my-0.5 hover:text-inherit rounded-md whitespace-nowrap" @click="toggle">
+            <!-- SPINNER -->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->                <span class="block -mt-0.5">
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <svg class="inline w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M12 17.25h8.25"></path>
+</svg>
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                </span>
+            <!--[if ENDBLOCK]><![endif]-->
+
+            <!--[if BLOCK]><![endif]-->            <span class="mary-hideable whitespace-nowrap truncate">
+                <!--[if BLOCK]><![endif]-->                    Collapse
+
+                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if ENDBLOCK]><![endif]-->
+            </span>
+            <!--[if ENDBLOCK]><![endif]-->
+        </a>
+    </li>
+    </ul>                                    </div>
+            </div>
+                <!-- END SIDEBAR-->
+
+    </div>
+</main>
+
+ <!-- FOOTER -->
+ 
+    
+    <hr><br>
+    <footer wire:snapshot="{&quot;data&quot;:[],&quot;memo&quot;:{&quot;id&quot;:&quot;NCRVONjHg86U9iOQIvzR&quot;,&quot;name&quot;:&quot;navigation.footer&quot;,&quot;path&quot;:&quot;posts\/cours-laravel-10-les-bases-presentation-generale&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;d66b9ed315e94573916fe7fbc9ede72b5b8a050d84433c5f87af85760fb684c7&quot;}" wire:effects="[]" wire:id="NCRVONjHg86U9iOQIvzR" class="p-10 rounded footer footer-center bg-base-200 text-base-content">
+    <nav class="grid grid-flow-col gap-4">
+        <!--[if BLOCK]><![endif]-->            <a href="https://laravel.sillo.org/pages/politique-de-confidentialite" class="link link-hover">
+                Politique de confidentialité            </a>
+                    <a href="https://laravel.sillo.org/pages/mentions-legales" class="link link-hover">
+                Mentions légales            </a>
+                    <a href="https://laravel.sillo.org/contact" class="link link-hover">
+                Contact            </a>
+        <!--[if ENDBLOCK]><![endif]-->
+    </nav>
+    <nav>
+        <div class="grid grid-flow-col gap-4">
+            <a href="https://github.com/bestmomo/sillo" title="Aller sur le dépôt GitHub et... Clônez-le !" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current">
+                    <path d="M12 0C5.372 0 0 5.372 0 12c0 5.303 3.438 9.8 8.207 11.387.6.11.793-.26.793-.577v-2.2c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.083-.729.083-.729 1.204.085 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.775.419-1.305.762-1.605-2.665-.305-5.466-1.335-5.466-5.93 0-1.31.467-2.38 1.235-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.98-.399 3-.405 1.02.006 2.043.139 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.804 5.62-5.475 5.92.43.37.815 1.1.815 2.22v3.293c0 .319.192.694.801.576C20.565 21.796 24 17.302 24 12c0-6.628-5.372-12-12-12z"></path>
+                </svg>
+            </a>
+            <a href="https://discord.com/channels/1258750464800063640/1258750464800063646" title="Allez sur le serveur Discord" target="_blank">
+                <svg width="25" height="28" viewBox="0 0 71 80" class="fill-current mt-[-.05rem]" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60.1045 13.8978C55.5792 11.8214 50.7265 10.2916 45.6527 9.41542C45.5603 9.39851 45.468 9.44077 45.4204 9.52529C44.7963 10.6353 44.105 12.0834 43.6209 13.2216C38.1637 12.4046 32.7345 12.4046 27.3892 13.2216C26.905 12.0581 26.1886 10.6353 25.5617 9.52529C25.5141 9.44359 25.4218 9.40133 25.3294 9.41542C20.2584 10.2888 15.4057 11.8186 10.8776 13.8978C10.8384 13.9147 10.8048 13.9429 10.7825 13.9795C1.57795 27.7309 -0.943561 41.1443 0.293408 54.3914C0.299005 54.4562 0.335386 54.5182 0.385761 54.5576C6.45866 59.0174 12.3413 61.7249 18.1147 63.5195C18.2071 63.5477 18.305 63.5139 18.3638 63.4378C19.7295 61.5728 20.9469 59.6063 21.9907 57.5383C22.0523 57.4172 21.9935 57.2735 21.8676 57.2256C19.9366 56.4931 18.0979 55.6 16.3292 54.5858C16.1893 54.5041 16.1781 54.304 16.3068 54.2082C16.679 53.9293 17.0513 53.6391 17.4067 53.3461C17.471 53.2926 17.5606 53.2813 17.6362 53.3151C29.2558 58.6202 41.8354 58.6202 53.3179 53.3151C53.3935 53.2785 53.4831 53.2898 53.5502 53.3433C53.9057 53.6363 54.2779 53.9293 54.6529 54.2082C54.7816 54.304 54.7732 54.5041 54.6333 54.5858C52.8646 55.6197 51.0259 56.4931 49.0921 57.2228C48.9662 57.2707 48.9102 57.4172 48.9718 57.5383C50.038 59.6034 51.2554 61.5699 52.5959 63.435C52.6519 63.5139 52.7526 63.5477 52.845 63.5195C58.6464 61.7249 64.529 59.0174 70.6019 54.5576C70.6551 54.5182 70.6887 54.459 70.6943 54.3942C72.1747 39.0791 68.2147 25.7757 60.1968 13.9823C60.1772 13.9429 60.1437 13.9147 60.1045 13.8978ZM23.7259 46.3253C20.2276 46.3253 17.3451 43.1136 17.3451 39.1693C17.3451 35.225 20.1717 32.0133 23.7259 32.0133C27.308 32.0133 30.1626 35.2532 30.1066 39.1693C30.1066 43.1136 27.28 46.3253 23.7259 46.3253ZM47.3178 46.3253C43.8196 46.3253 40.9371 43.1136 40.9371 39.1693C40.9371 35.225 43.7636 32.0133 47.3178 32.0133C50.9 32.0133 53.7545 35.2532 53.6986 39.1693C53.6986 43.1136 50.9 46.3253 47.3178 46.3253Z"></path>
+                </svg>
+            </a>
+        </div>
+    </nav>
+    <aside>
+        <p>Version 0.1.0 © 2024 BestMomo</p>
+    </aside>
+</footer>    <br>
+
+    
+    <div>
+    <div x-persist="mary-toaster">
+    <div x-data="{ show: false, timer: &#39;&#39;, toast: &#39;&#39;}" @mary-toast.window="
+                        clearTimeout(timer);
+                        toast = $event.detail.toast
+                        setTimeout(() =&gt; show = true, 100);
+                        timer = setTimeout(() =&gt; show = false, $event.detail.toast.timeout);
+                        ">
+        <div class="toast rounded-md fixed cursor-pointer z-50 toast-top toast-end" :class="toast.position || &#39;toast-top toast-end&#39;" x-show="show" x-classes="alert alert-success alert-warning alert-error alert-info top-10 end-10 toast toast-top toast-bottom toast-center toast-end toast-middle toast-start" @click="show = false" style="display: none;">
+            <div class="alert gap-2" :class="toast.css">
+                <div x-html="toast.icon">undefined</div>
+                <div class="grid">
+                    <div x-html="toast.title" class="font-bold">undefined</div>
+                    <div x-html="toast.description" class="text-xs">undefined</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.toast = function(payload){
+            window.dispatchEvent(new CustomEvent('mary-toast', {detail: payload}))
+        }
+
+        document.addEventListener('livewire:init', () => {
+            Livewire.hook('request', ({fail}) => {
+                fail(({status, content, preventDefault}) => {
+                    try {
+                        let result = JSON.parse(content);
+
+                        if (result?.toast && typeof window.toast === "function") {
+                            window.toast(result);
+                        }
+
+                        if ((result?.prevent_default ?? false) === true) {
+                            preventDefault();
+                        }
+                    } catch (e) {
+                        console.log(e)
+                    }
+                })
+            })
+        })
+    </script>
+    </div>
+</div>
+    <script src="./_ Laravel_files/prism.js.téléchargement"></script>
+
+<script src="./_ Laravel_files/livewire.min.js.téléchargement" data-csrf="K4nA5dioVJWiNAu0mLOUXDXnQXcn8WlgwlaxqVlf" data-update-uri="/livewire/update" data-navigate-once="true"></script>
+
+
+
+</body></html>
